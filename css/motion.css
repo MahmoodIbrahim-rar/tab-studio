@@ -1,168 +1,187 @@
-/* Progressive-enhancement motion & responsive rules — ALL scroll animations active on phone, tablet & desktop */
+/* Clean responsive layout & smooth scroll motion — engineered separately for Desktop, Tablet & Phone */
 html, body { overflow-x: clip; }
 .tab-hero, .sig, .industries-sec, .stack-sec { overflow-x: clip; }
 
-html.js-enabled .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s var(--ease), transform 0.65s var(--ease); }
+html.js-enabled .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
 html.js-enabled .reveal.visible { opacity: 1; transform: translateY(0); }
 
 /* Directional scroll emergence for the 8 industry illustrations */
 html.js-enabled .ind-card { opacity: 0; }
-html.js-enabled .ind-card[data-emerge="left"] { transform: translate3d(-64px, 28px, 0) scale(0.95); }
-html.js-enabled .ind-card[data-emerge="right"] { transform: translate3d(64px, 28px, 0) scale(0.95); }
-html.js-enabled .ind-card[data-emerge="diag-left"] { transform: translate3d(-48px, 54px, 0) rotate(-1.5deg) scale(0.94); }
-html.js-enabled .ind-card[data-emerge="diag-right"] { transform: translate3d(48px, 54px, 0) rotate(1.5deg) scale(0.94); }
-html.js-enabled .ind-card[data-emerge="up"] { transform: translate3d(0, 58px, 0) scale(0.94); }
+html.js-enabled .ind-card[data-emerge="left"] { transform: translate3d(-56px, 24px, 0) scale(0.96); }
+html.js-enabled .ind-card[data-emerge="right"] { transform: translate3d(56px, 24px, 0) scale(0.96); }
+html.js-enabled .ind-card[data-emerge="diag-left"] { transform: translate3d(-44px, 44px, 0) rotate(-1.2deg) scale(0.95); }
+html.js-enabled .ind-card[data-emerge="diag-right"] { transform: translate3d(44px, 44px, 0) rotate(1.2deg) scale(0.95); }
+html.js-enabled .ind-card[data-emerge="up"] { transform: translate3d(0, 48px, 0) scale(0.95); }
 html.js-enabled .ind-card.in-view { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
 
-/* Active link styling inside mobile drawer too */
+/* Active link styling inside mobile drawer */
 .drawer a.active { color: var(--indigo); font-weight: 700; }
 
-/* Tablet landscape / medium screens */
+/* Tablet landscape */
 @media (max-width: 1024px) {
   .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-deck { min-height: 360px; }
-  .deck-card { width: clamp(200px, 60%, 300px); }
-  .iphone15-frame { width: 148px; inset-inline-end: -6px; bottom: -16px; border-radius: 30px; padding: 6px; }
+  .deck-card { width: clamp(200px, 58%, 290px); }
+  .iphone15-frame { width: 146px; inset-inline-end: -4px; bottom: -14px; border-radius: 30px; padding: 6px; }
   .iphone15-screen { border-radius: 24px; }
 }
 
-/* Tablet portrait & large phones — keep ALL sticky & scroll animations working */
+/* Tablet portrait & mobile (<= 900px) — clean, spacious, ZERO cramped overlaps */
 @media (max-width: 900px) {
+  :root { --header-h: 64px; }
+  .header-inner { gap: 10px; }
+  .brand-wordmark { height: 22px; }
   .nav-links, .header-cta { display: none; }
-  .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
-  .tab-hero-grid, .split-2 { grid-template-columns: 1fr; }
-  .tab-hero-copy { text-align: center; }
-  .tab-hero-copy .lead { margin-inline: auto; }
-  .tab-hero-cta, .tab-hero-chips { justify-content: center; }
-  .hero-deck { min-height: 330px; max-width: 480px; width: 100%; margin-inline: auto; }
-  .deck-card { width: clamp(190px, 58%, 270px); }
+  .lang-switch a { padding: 5px 9px; font-size: 0.78rem; }
+  .menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex-shrink: 0; }
 
-  /* Keep Craft preview pinned at top while 4 steps scroll underneath */
-  .sig-layout {
-    grid-template-columns: 1fr;
-    gap: 28px;
+  .tab-hero {
+    padding-top: calc(var(--header-h) + 32px);
+    padding-bottom: 56px;
   }
-  .sig-sticky {
-    order: -1;
-    position: sticky;
-    top: calc(var(--header-h) + 10px);
-    z-index: 20;
-    background: var(--ink);
-    padding-bottom: 10px;
+  .tab-hero-grid { grid-template-columns: 1fr; gap: 36px; }
+  .tab-hero-copy { text-align: start; }
+  .tab-hero-copy h1 { font-size: clamp(1.9rem, 7vw, 2.75rem); line-height: 1.14; margin: 10px 0 14px; }
+  .tab-hero-copy .lead { font-size: 0.98rem; margin-bottom: 22px; }
+  .tab-hero-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+  .tab-hero-cta .btn { justify-content: center; padding: 13px 16px; font-size: 0.9rem; width: 100%; }
+  .tab-hero-chips { gap: 6px; }
+  .tab-hero-chips .chip { font-size: 0.74rem; padding: 6px 10px; }
+
+  /* Clean balanced card deck on tablet/mobile */
+  .hero-deck {
+    min-height: 280px;
+    max-width: 420px;
+    width: 100%;
+    margin-inline: auto;
+    padding-block: 14px;
   }
-  .sig-stage { padding: 12px 12px 20px; }
+  .deck-card { width: 72%; border-radius: 18px; }
+  .deck-card.back-a { top: 0; inset-inline-start: 2%; }
+  .deck-card.back-b { bottom: 0; inset-inline-end: 2%; }
+  .deck-card-label { padding: 8px 12px; font-size: 0.72rem; }
+
+  .flow-band { padding-block: 14px; }
+  .flow-band-inner { justify-content: flex-start; gap: 10px 18px; font-size: 0.8rem; }
+
+  /* Craft section: clean normal-flow visual stage + comfortable scrolling steps (NO giant sticky blocker!) */
+  .sig { padding-block: 64px 72px; }
+  .sig-head { text-align: start; margin: 0 0 28px; }
+  .sig-head .lead { margin-inline: 0; font-size: 0.96rem; }
+  .sig-layout { grid-template-columns: 1fr; gap: 28px; }
+  .sig-sticky { order: -1; position: static; }
+  .sig-stage {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+  }
+  /* Always show the website mockup clearly at full crispness on tablet/mobile */
+  .sig .site-mockup {
+    width: 100%;
+    filter: none !important;
+    transform: none !important;
+  }
+  .sig .sig-grid-overlay { display: none; }
   .mock-nav-links { display: none; }
-  .mock-body { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 12px; padding: 14px; }
-  .mock-title { font-size: 0.98rem; }
-  .mock-sub { font-size: 0.72rem; margin-bottom: 10px; }
-  .mock-bottom-bar { padding: 9px 12px; font-size: 0.64rem; }
-  .sig-steps {
-    position: relative;
-    z-index: 10;
-    gap: 36vh;
-    padding-block: 6vh 10vh;
-  }
-  .sig-step { padding: 22px 20px; background: rgba(28, 30, 48, 0.94); }
-  .sig-chips { margin-top: 14px; gap: 6px; }
-  .sig-chip { font-size: 0.68rem; padding: 4px 9px; }
+  .mock-topbar { padding: 9px 12px; }
+  .mock-nav { padding: 10px 14px; }
+  .mock-body { grid-template-columns: 1fr; gap: 14px; padding: 16px 14px; }
+  .mock-art { width: 100%; aspect-ratio: 4 / 3; }
+  .mock-title { font-size: 1.08rem; }
+  .mock-sub { font-size: 0.82rem; margin-bottom: 12px; }
+  .mock-bottom-bar { padding: 10px 12px; gap: 6px; font-size: 0.68rem; }
 
+  /* iPhone 15 sits cleanly centered BELOW the browser preview on mobile/tablet — ZERO overlapping text! */
   .iphone15-frame {
-    width: 118px;
-    inset-inline-end: 6px;
-    bottom: -12px;
-    border-radius: 26px;
-    padding: 5px;
+    position: relative;
+    inset: auto;
+    width: 210px;
+    opacity: 1 !important;
+    transform: none !important;
+    border-radius: 34px;
+    padding: 7px;
+    margin-inline: auto;
   }
-  .iphone15-frame::before { top: 40px; height: 16px; box-shadow: 0 22px 0 #464962; }
-  .iphone15-frame::after { top: 52px; height: 26px; }
-  .iphone15-screen { border-radius: 21px; }
-  .iphone15-status { padding: 6px 9px 2px; font-size: 0.48rem; }
-  .dynamic-island { width: 34px; height: 9px; }
-  .dynamic-island i { width: 3.5px; height: 3.5px; }
-  .iphone15-app-bar { padding: 4px 8px 5px; font-size: 0.54rem; }
-  .iphone15-body { padding: 6px 8px 8px; gap: 5px; }
-  .iphone15-body strong { font-size: 0.56rem; }
-  .iphone15-cta { font-size: 0.52rem; padding: 4px 6px; }
-  .iphone15-home { width: 38px; height: 2.5px; margin: 2px auto 4px; }
+  .iphone15-screen { border-radius: 27px; }
+  .iphone15-frame::before { top: 56px; height: 22px; box-shadow: 0 30px 0 #464962; }
+  .iphone15-frame::after { top: 72px; height: 34px; }
+  .iphone15-status { padding: 8px 14px 4px; font-size: 0.56rem; }
+  .dynamic-island { width: 52px; height: 14px; }
+  .dynamic-island i { width: 5px; height: 5px; }
+  .iphone15-app-bar { padding: 6px 12px 8px; font-size: 0.66rem; }
+  .iphone15-body { padding: 10px 12px 12px; gap: 7px; }
+  .iphone15-body strong { font-size: 0.72rem; }
+  .iphone15-cta { font-size: 0.68rem; padding: 7px 10px; }
 
-  /* Keep 8-industry directional entrances slightly tighter so zero horizontal overflow */
-  .ind-card:nth-child(n) { grid-column: span 6; margin-top: 0; }
-  html.js-enabled .ind-card[data-emerge="left"] { transform: translate3d(-34px, 22px, 0) scale(0.95); }
-  html.js-enabled .ind-card[data-emerge="right"] { transform: translate3d(34px, 22px, 0) scale(0.95); }
-  html.js-enabled .ind-card[data-emerge="diag-left"] { transform: translate3d(-28px, 34px, 0) rotate(-1.2deg) scale(0.95); }
-  html.js-enabled .ind-card[data-emerge="diag-right"] { transform: translate3d(28px, 34px, 0) rotate(1.2deg) scale(0.95); }
-  html.js-enabled .ind-card[data-emerge="up"] { transform: translate3d(0, 38px, 0) scale(0.95); }
+  .sig-chips { margin-top: 16px; gap: 6px; justify-content: flex-start; }
+  .sig-chip { font-size: 0.72rem; padding: 6px 10px; color: #fff; border-color: rgba(169, 168, 242, 0.35); background: rgba(85, 85, 217, 0.2); }
 
-  /* Keep Stacked Sticky Cards active on tablets & phones! */
-  .stack-list { gap: clamp(28px, 5vh, 48px); }
-  .stack-card { position: sticky; grid-template-columns: auto minmax(0, 1fr); padding: 26px 22px; }
-  .stack-card:nth-child(1) { top: calc(var(--header-h) + 18px); }
-  .stack-card:nth-child(2) { top: calc(var(--header-h) + 32px); }
-  .stack-card:nth-child(3) { top: calc(var(--header-h) + 46px); }
-  .stack-card:nth-child(4) { top: calc(var(--header-h) + 60px); }
-}
+  .sig-steps { gap: 14px; padding-block: 0; }
+  .sig-step {
+    opacity: 1;
+    padding: 20px;
+    background: var(--dark-surface);
+    border-color: rgba(245, 245, 248, 0.14);
+  }
+  .sig-step.active { border-color: var(--periwinkle); }
+  .sig-step h3 { font-size: 1.15rem; margin: 6px 0; }
+  .sig-step p { font-size: 0.9rem; }
 
-/* Phones (<= 640px) — tuned sizes while keeping EVERY scroll effect alive */
-@media (max-width: 640px) {
-  .tab-hero { padding-top: calc(var(--header-h) + 28px); padding-bottom: 52px; }
-  .tab-hero-copy h1 { font-size: clamp(1.95rem, 8.2vw, 2.55rem); }
-  .hero-deck { min-height: 270px; max-width: 340px; }
-  .deck-card { width: 64%; border-radius: 16px; }
-  .deck-card-label { padding: 7px 10px; font-size: 0.66rem; }
-  .deck-card-label em { font-size: 0.6rem; }
+  /* Sections comfortable spacing */
+  .section { padding-block: 64px; }
+  .section-head { flex-direction: column; align-items: flex-start; gap: 10px; margin-bottom: 24px; }
+  .section-head h2 { font-size: clamp(1.65rem, 6vw, 2.2rem); }
 
-  .sig { padding-block: 68px 84px; }
-  .sig-head { margin-bottom: 28px; }
-  .sig-bar { margin-bottom: 10px; font-size: 0.76rem; }
-  .mock-topbar { padding: 7px 10px; }
-  .mock-url { font-size: 0.6rem; padding: 2px 8px; }
-  .mock-nav { padding: 8px 12px; }
-  .mock-brand { font-size: 0.76rem; }
-  .mock-nav-pill { font-size: 0.62rem; padding: 4px 8px; }
-  .mock-body { grid-template-columns: 1fr; padding: 12px; gap: 10px; }
-  .mock-kicker { font-size: 0.6rem; padding: 3px 8px; margin-bottom: 6px; }
-  .mock-title { font-size: 0.92rem; margin-bottom: 4px; }
-  .mock-sub { font-size: 0.68rem; margin-bottom: 8px; }
-  .mock-btn-primary, .mock-btn-ghost { font-size: 0.64rem; padding: 5px 10px; }
-  .mock-art { max-height: 150px; width: 100%; }
-  .mock-float-badge { font-size: 0.58rem; padding: 3px 8px; bottom: 6px; }
-  .mock-bottom-bar { grid-template-columns: repeat(3, 1fr); padding: 7px 8px; font-size: 0.56rem; gap: 4px; }
-  .mock-bottom-bar strong { font-size: 0.62rem; }
-  .sig-chips { display: none; }
-  .sig-steps { gap: 28vh; padding-block: 4vh 8vh; }
+  /* 8 Industry visuals — clean 2-col on tablet, 1-col on phone with gentle slide reveal */
+  .industry-mosaic { gap: 16px; margin-top: 18px; }
+  .ind-card:nth-child(n) { grid-column: span 6; margin-top: 0; border-radius: 20px; }
+  .ind-body { padding: 16px 18px 18px; }
+  .ind-body h3 { font-size: 1.05rem; }
+  .ind-body p { font-size: 0.86rem; }
+  html.js-enabled .ind-card[data-emerge="left"] { transform: translate3d(-24px, 18px, 0) scale(0.97); }
+  html.js-enabled .ind-card[data-emerge="right"] { transform: translate3d(24px, 18px, 0) scale(0.97); }
+  html.js-enabled .ind-card[data-emerge="diag-left"] { transform: translate3d(-20px, 24px, 0) scale(0.97); }
+  html.js-enabled .ind-card[data-emerge="diag-right"] { transform: translate3d(20px, 24px, 0) scale(0.97); }
+  html.js-enabled .ind-card[data-emerge="up"] { transform: translate3d(0, 26px, 0) scale(0.97); }
 
-  .iphone15-frame { width: 96px; inset-inline-end: 6px; bottom: -10px; border-radius: 22px; padding: 4px; }
-  .iphone15-screen { border-radius: 18px; }
-  .dynamic-island { width: 28px; height: 8px; }
-  .iphone15-status { font-size: 0.42rem; padding: 5px 7px 2px; }
-  .iphone15-app-bar { display: none; }
-  .iphone15-body { padding: 5px 6px 6px; gap: 4px; }
-  .iphone15-body strong { font-size: 0.5rem; }
-  .iphone15-cta { font-size: 0.46rem; padding: 3px 5px; }
-
-  .ind-card:nth-child(n) { grid-column: span 12; }
-  html.js-enabled .ind-card[data-emerge="left"] { transform: translate3d(-26px, 20px, 0) scale(0.95); }
-  html.js-enabled .ind-card[data-emerge="right"] { transform: translate3d(26px, 20px, 0) scale(0.95); }
-  html.js-enabled .ind-card[data-emerge="diag-left"] { transform: translate3d(-22px, 28px, 0) rotate(-1deg) scale(0.95); }
-  html.js-enabled .ind-card[data-emerge="diag-right"] { transform: translate3d(22px, 28px, 0) rotate(1deg) scale(0.95); }
-  html.js-enabled .ind-card[data-emerge="up"] { transform: translate3d(0, 32px, 0) scale(0.95); }
-
-  .process-grid, .planner-opts { grid-template-columns: 1fr; }
-  .stack-card { grid-template-columns: 1fr; gap: 10px; padding: 22px 20px; border-radius: 22px; }
+  /* Clean stacked sticky cards on tablet/phone */
+  .stack-sec { padding-block: 64px 72px; }
+  .stack-list { gap: 18px; margin-top: 24px; padding-bottom: 0; }
+  .stack-card {
+    position: sticky;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 24px 22px;
+    border-radius: 22px;
+  }
+  .stack-card:nth-child(1) { top: calc(var(--header-h) + 12px); }
+  .stack-card:nth-child(2) { top: calc(var(--header-h) + 22px); }
+  .stack-card:nth-child(3) { top: calc(var(--header-h) + 32px); }
+  .stack-card:nth-child(4) { top: calc(var(--header-h) + 42px); }
   .stack-num { font-size: 2rem; }
   .stack-card h3 { font-size: 1.2rem; }
-  .stack-card p { font-size: 0.9rem; }
-  .stack-card:nth-child(1) { top: calc(var(--header-h) + 12px); }
-  .stack-card:nth-child(2) { top: calc(var(--header-h) + 24px); }
-  .stack-card:nth-child(3) { top: calc(var(--header-h) + 36px); }
-  .stack-card:nth-child(4) { top: calc(var(--header-h) + 48px); }
+  .stack-card p { font-size: 0.92rem; }
+
+  .split-2 { grid-template-columns: 1fr; gap: 24px; }
+  .planner-shell { padding: 20px 18px; border-radius: 20px; }
+  .planner-opts { grid-template-columns: 1fr; gap: 8px; }
+  .planner-opt { min-height: 48px; padding: 12px 14px; font-size: 0.92rem; }
+  .brief-row { flex-direction: column; gap: 4px; }
+  .faq-btn { font-size: 0.98rem; padding: 16px 0; }
+  .cta-card { padding: 36px 22px; border-radius: 22px; }
 }
 
-/* Very small phones (<= 400px) */
-@media (max-width: 400px) {
-  .iphone15-frame { width: 84px; }
-  .hero-deck { min-height: 235px; }
-  .deck-card { width: 68%; }
+/* Phones (<= 600px) */
+@media (max-width: 600px) {
+  .tab-hero-cta { grid-template-columns: 1fr; }
+  .ind-card:nth-child(n) { grid-column: span 12; }
+  .process-grid { grid-template-columns: 1fr; gap: 12px; }
+  .proc-card { padding: 18px; }
+  .hero-deck { min-height: 248px; max-width: 320px; }
+  .deck-card { width: 78%; }
+  .iphone15-frame { width: 196px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
