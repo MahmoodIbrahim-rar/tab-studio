@@ -1,8 +1,8 @@
 /**
- * TAB Creative Studio v2 — original scroll-driven story controller.
- * - Live scroll-synced navbar highlight + header progress bar.
- * - Smooth parallax fan on the original light hero illustration deck.
- * - 4-stage pinned Craft preview with iPhone 15 reveal.
+ * TAB Creative Studio v2 — responsive scroll-driven story controller.
+ * - All scroll animations stay active across phones, tablets, and desktops with scaled amplitudes.
+ * - Live scroll-synced navbar + mobile drawer highlight + global progress bar.
+ * - Pinned 4-stage Craft preview with iPhone 15 reveal.
  * - 8 emerging industry illustrations + process rail lighting.
  */
 
@@ -18,7 +18,7 @@ function initHeaderAndDrawer() {
   const header = document.getElementById('site-header');
   const menuBtn = document.getElementById('menu-btn');
   const drawer = document.getElementById('mobile-drawer');
-  const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+  const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"], .drawer a[href^="#"]'));
   const progressFill = document.getElementById('header-progress-fill');
 
   document.querySelectorAll('a[href^="#"]').forEach((a) => {
@@ -32,7 +32,8 @@ function initHeaderAndDrawer() {
     });
   });
 
-  const sections = navLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const uniqueIds = [...new Set(navLinks.map((a) => a.getAttribute('href')))];
+  const sections = uniqueIds.map((id) => document.querySelector(id)).filter(Boolean);
 
   const syncHeader = () => {
     const sy = window.scrollY;
@@ -118,21 +119,28 @@ function initScrollStory() {
   let ticking = false;
   const update = () => {
     ticking = false;
+    const vw = window.innerWidth;
+    const isPhone = vw <= 640;
+    const isTablet = vw <= 1024;
 
-    // Gentle fan motion on original hero card deck
+    // Responsive fan distance for the hero illustration deck (active on phone, tablet & desktop!)
     if (hero && deckA && deckB && deckFront) {
-      const sy = Math.min(600, Math.max(0, window.scrollY));
-      const p = sy / 600;
-      deckA.style.transform = `translate3d(${(-p * 34 * dirSign).toFixed(1)}px, ${(-p * 20).toFixed(1)}px, 0) rotate(${(-5 - p * 4).toFixed(2)}deg) scale(0.88)`;
-      deckB.style.transform = `translate3d(${(p * 34 * dirSign).toFixed(1)}px, ${(p * 22).toFixed(1)}px, 0) rotate(${(5 + p * 4).toFixed(2)}deg) scale(0.9)`;
-      deckFront.style.transform = `translate3d(0, ${(-p * 18).toFixed(1)}px, 0) rotate(${(-1 + p * 1.5).toFixed(2)}deg)`;
+      const sy = Math.min(540, Math.max(0, window.scrollY));
+      const p = sy / 540;
+      const fanX = isPhone ? 18 : isTablet ? 26 : 34;
+      const fanY = isPhone ? 12 : 20;
+      const sBack = isPhone ? 0.84 : 0.88;
+      deckA.style.transform = `translate3d(${(-p * fanX * dirSign).toFixed(1)}px, ${(-p * fanY).toFixed(1)}px, 0) rotate(${(-5 - p * 4).toFixed(2)}deg) scale(${sBack})`;
+      deckB.style.transform = `translate3d(${(p * fanX * dirSign).toFixed(1)}px, ${(p * (fanY + 2)).toFixed(1)}px, 0) rotate(${(5 + p * 4).toFixed(2)}deg) scale(${(sBack + 0.02).toFixed(2)})`;
+      deckFront.style.transform = `translate3d(0, ${(-p * (isPhone ? 10 : 18)).toFixed(1)}px, 0) rotate(${(-1 + p * 1.5).toFixed(2)}deg)`;
     }
 
-    // Pinned 4-stage Craft preview
+    // Pinned 4-stage Craft preview — adjusts trigger point cleanly on mobile stacked layout
     if (stepsCol) {
       const r = stepsCol.getBoundingClientRect();
-      const span = Math.max(1, r.height - window.innerHeight * 0.45);
-      const passed = Math.max(0, Math.min(span, window.innerHeight * 0.35 - r.top));
+      const triggerY = isTablet ? window.innerHeight * 0.62 : window.innerHeight * 0.36;
+      const span = Math.max(1, r.height - window.innerHeight * (isPhone ? 0.35 : 0.45));
+      const passed = Math.max(0, Math.min(span, triggerY - r.top));
       const ratio = passed / span;
       applyStage(Math.min(4, Math.max(1, Math.floor(ratio * 3.99) + 1)));
     }
@@ -141,7 +149,7 @@ function initScrollStory() {
     if (processSec && railFill) {
       const p = processSec.getBoundingClientRect();
       const total = Math.max(1, p.height + window.innerHeight * 0.15);
-      const seen = Math.max(0, Math.min(total, window.innerHeight * 0.78 - p.top));
+      const seen = Math.max(0, Math.min(total, window.innerHeight * 0.8 - p.top));
       const ratio = seen / total;
       railFill.style.transform = `scaleX(${ratio.toFixed(3)})`;
       const litCount = Math.ceil(ratio * procCards.length);
@@ -150,6 +158,12 @@ function initScrollStory() {
   };
 
   window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+  }, { passive: true });
+  window.addEventListener('resize', () => {
     if (!ticking) {
       ticking = true;
       window.requestAnimationFrame(update);
@@ -178,7 +192,7 @@ function initReveals() {
         }
       });
     },
-    { rootMargin: '0px 0px -48px 0px', threshold: 0.08 }
+    { rootMargin: '0px 0px -36px 0px', threshold: 0.08 }
   );
   reveals.forEach((el) => rObs.observe(el));
 
@@ -191,7 +205,7 @@ function initReveals() {
         }
       });
     },
-    { rootMargin: '0px 0px -10% 0px', threshold: 0.12 }
+    { rootMargin: '0px 0px -8% 0px', threshold: 0.1 }
   );
   indCards.forEach((el) => indObs.observe(el));
 }
