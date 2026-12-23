@@ -1,0 +1,361 @@
+/* Header with live scroll progress bar */
+.site-header {
+  position: fixed; top: 0; inset-inline: 0; height: var(--header-h); z-index: 100;
+  background: rgba(245, 245, 248, 0.88); backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(21, 22, 36, 0.06);
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.site-header.scrolled {
+  background: rgba(245, 245, 248, 0.97);
+  border-bottom-color: var(--line);
+  box-shadow: 0 6px 24px rgba(21, 22, 36, 0.05);
+}
+.header-progress {
+  position: absolute; bottom: -1px; inset-inline: 0; height: 2.5px;
+  background: transparent; pointer-events: none;
+}
+.header-progress-fill {
+  height: 100%; width: 100%; background: var(--indigo);
+  transform-origin: left center; transform: scaleX(0);
+  transition: transform 0.08s linear;
+}
+html[dir="rtl"] .header-progress-fill { transform-origin: right center; }
+
+.header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.brand-wordmark { height: 26px; width: auto; }
+.nav-links { display: flex; align-items: center; gap: clamp(10px, 1.6vw, 22px); list-style: none; margin: 0; padding: 0; }
+.nav-links a {
+  font-size: 0.9rem; font-weight: 500; color: var(--ink-secondary);
+  position: relative; padding: 6px 11px; border-radius: 999px;
+  transition: color 0.22s ease, background-color 0.22s ease;
+}
+.nav-links a.active { color: var(--indigo); font-weight: 700; background: var(--indigo-soft); }
+.header-actions { display: flex; align-items: center; gap: 10px; }
+.lang-switch {
+  display: inline-flex; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 999px; padding: 3px; gap: 2px;
+}
+.lang-switch a { padding: 5px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; color: var(--ink-muted); }
+.lang-switch a.active { background: var(--ink); color: #fff; }
+.menu-btn {
+  display: none; width: 42px; height: 42px; border-radius: 999px;
+  border: 1px solid var(--line-strong); background: var(--surface); cursor: pointer;
+}
+.drawer {
+  display: none; position: fixed; inset: var(--header-h) 0 0 0; z-index: 95;
+  background: var(--bg); padding: 28px 24px 40px; border-top: 1px solid var(--line); overflow-y: auto;
+}
+.drawer.open { display: block; }
+.drawer ul { list-style: none; margin: 0 0 24px; padding: 0; display: grid; }
+.drawer a { display: flex; justify-content: space-between; padding: 14px 4px; border-bottom: 1px solid var(--line); font-size: 1.2rem; font-weight: 600; }
+
+/* Chapter 1: Distinctive TAB Editorial Split Hero (Light Canvas — Original Layout) */
+.tab-hero {
+  position: relative;
+  background: var(--bg);
+  color: var(--ink);
+  padding-top: calc(var(--header-h) + clamp(44px, 6vw, 84px));
+  padding-bottom: clamp(64px, 9vw, 120px);
+  overflow-x: clip;
+}
+.tab-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: clamp(32px, 5vw, 68px);
+  align-items: center;
+}
+.tab-hero-copy h1 {
+  font-size: clamp(2.35rem, 4.6vw, 4rem);
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+  margin: 12px 0 18px;
+}
+.tab-hero-copy .lead { max-width: 50ch; margin-bottom: 26px; }
+.tab-hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+.tab-hero-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Layered kinetic art deck (shifts smoothly on scroll) */
+.hero-deck {
+  position: relative;
+  min-height: 410px;
+  display: grid;
+  place-items: center;
+}
+.deck-card {
+  position: absolute;
+  width: clamp(220px, 62%, 340px);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 22px 54px rgba(21, 22, 36, 0.12);
+  will-change: transform;
+  transition: transform 0.25s linear;
+}
+.deck-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: var(--bg); }
+.deck-card-label {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 14px; font-size: 0.78rem; font-weight: 700;
+  color: var(--ink); border-top: 1px solid var(--line); background: var(--surface);
+}
+.deck-card-label em { font-style: normal; color: var(--indigo); font-size: 0.72rem; }
+.deck-card.back-a { top: 0; inset-inline-start: 0; transform: rotate(-5deg) scale(0.88); opacity: 0.92; z-index: 1; }
+.deck-card.back-b { bottom: 0; inset-inline-end: 0; transform: rotate(5deg) scale(0.9); opacity: 0.94; z-index: 2; }
+.deck-card.front { position: relative; z-index: 3; transform: rotate(-1deg); }
+
+/* Clean hairline flow band (replaces white stripe completely) */
+.flow-band {
+  background: var(--surface);
+  border-block: 1px solid var(--line);
+  padding-block: 20px;
+}
+.flow-band-inner {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 14px; font-size: 0.86rem; font-weight: 600; color: var(--ink-secondary);
+}
+.flow-item { display: inline-flex; align-items: center; gap: 8px; }
+.flow-num { color: var(--indigo); font-weight: 700; }
+
+/* Reusable Localized Illustrated Website Mockup */
+.site-mockup {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.mock-topbar {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 16px; background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.mock-dots { display: inline-flex; gap: 6px; flex-shrink: 0; }
+.mock-dots span { width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); }
+.mock-dots span:first-child { background: var(--indigo); }
+.mock-dots span:nth-child(2) { background: var(--periwinkle); }
+.mock-url {
+  flex: 1; max-width: 240px; margin-inline: auto;
+  text-align: center; font-size: 0.72rem; font-weight: 600;
+  color: var(--ink-muted); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 999px;
+  padding: 4px 12px; direction: ltr;
+}
+.mock-nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 20px; border-bottom: 1px solid var(--line); background: var(--surface);
+}
+.mock-brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.88rem; color: var(--ink); }
+.mock-brand-mark { width: 20px; height: 20px; border-radius: 6px; background: var(--indigo); display: inline-block; position: relative; }
+.mock-brand-mark::after { content: ""; position: absolute; inset: 5px; border-radius: 2px; background: #fff; }
+.mock-nav-links { display: inline-flex; gap: 14px; font-size: 0.76rem; font-weight: 600; color: var(--ink-muted); }
+.mock-nav-pill {
+  font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 999px;
+  background: var(--ink); color: #fff; white-space: nowrap;
+}
+.mock-body {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 18px; align-items: center; padding: 22px 20px; background: var(--bg);
+}
+.mock-kicker {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.68rem; font-weight: 700; color: var(--indigo);
+  background: var(--indigo-soft); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+}
+.mock-title { margin: 0 0 8px; font-size: clamp(1.05rem, 1.6vw, 1.38rem); line-height: 1.18; font-weight: 700; color: var(--ink); }
+.mock-sub { margin: 0 0 14px; font-size: 0.78rem; line-height: 1.5; color: var(--ink-secondary); }
+.mock-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.mock-btn-primary { font-size: 0.74rem; font-weight: 700; padding: 7px 14px; border-radius: 999px; background: var(--indigo); color: #fff; }
+.mock-btn-ghost { font-size: 0.74rem; font-weight: 600; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); }
+.mock-art { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--bg); aspect-ratio: 4 / 3; }
+.mock-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mock-float-badge {
+  position: absolute; bottom: 10px; inset-inline-start: 10px;
+  background: var(--surface); border: 1px solid var(--line-strong);
+  border-radius: 999px; padding: 5px 10px; font-size: 0.68rem; font-weight: 700;
+  color: var(--ink); box-shadow: var(--shadow-sm);
+}
+.mock-bottom-bar {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px; padding: 11px 20px; background: var(--ink); color: #fff;
+  font-size: 0.7rem; font-weight: 600; text-align: center;
+}
+.mock-bottom-bar span { color: rgba(245, 245, 248, 0.88); }
+.mock-bottom-bar strong { color: var(--periwinkle); display: block; font-size: 0.74rem; }
+
+/* Authentic iPhone 15 Frame (titanium bezel + Dynamic Island + side buttons + home indicator) */
+.iphone15-frame {
+  position: absolute;
+  inset-inline-end: -14px;
+  bottom: -22px;
+  width: 170px;
+  border-radius: 34px;
+  background: linear-gradient(145deg, #3A3D52 0%, #151624 46%, #282B3E 100%);
+  padding: 7px;
+  box-shadow:
+    0 28px 60px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  transition: transform 0.6s var(--ease), opacity 0.45s ease;
+  opacity: 0;
+  transform: translateY(30px) scale(0.86);
+  z-index: 6;
+}
+/* Side hardware buttons */
+.iphone15-frame::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -3px;
+  top: 54px;
+  width: 3px;
+  height: 22px;
+  border-radius: 2px 0 0 2px;
+  background: #464962;
+  box-shadow: 0 30px 0 #464962;
+}
+.iphone15-frame::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: -3px;
+  top: 72px;
+  width: 3px;
+  height: 36px;
+  border-radius: 0 2px 2px 0;
+  background: #464962;
+}
+.iphone15-screen {
+  border-radius: 27px;
+  background: var(--surface);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 9 / 19;
+  position: relative;
+}
+.iphone15-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px 4px;
+  background: var(--surface);
+  font-size: 0.56rem;
+  font-weight: 700;
+  color: var(--ink);
+  direction: ltr;
+}
+.dynamic-island {
+  width: 48px;
+  height: 13px;
+  border-radius: 999px;
+  background: #0B0C14;
+  margin-inline: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-inline-end: 4px;
+}
+.dynamic-island i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #232744;
+  display: block;
+}
+.iphone15-status-dots { display: inline-flex; gap: 2px; align-items: center; }
+.iphone15-status-dots span { width: 4px; height: 4px; border-radius: 1px; background: var(--ink); opacity: 0.7; }
+.iphone15-status-dots .batt { width: 10px; height: 5px; border-radius: 2px; background: var(--indigo); opacity: 1; }
+
+.iphone15-app-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 12px 8px; border-bottom: 1px solid var(--line);
+  font-size: 0.64rem; font-weight: 700; color: var(--ink);
+}
+.iphone15-art {
+  flex: 1;
+  background: var(--bg);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.iphone15-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.iphone15-body {
+  padding: 10px 12px 14px;
+  background: var(--surface);
+  display: grid;
+  gap: 8px;
+  text-align: center;
+}
+.iphone15-body strong { font-size: 0.68rem; line-height: 1.28; color: var(--ink); }
+.iphone15-cta {
+  display: inline-flex; justify-content: center; width: 100%;
+  background: var(--indigo); color: #fff; border-radius: 999px;
+  padding: 6px 10px; font-size: 0.64rem; font-weight: 700;
+}
+.iphone15-home {
+  width: 54px; height: 3.5px; border-radius: 999px;
+  background: var(--ink); opacity: 0.25; margin: 2px auto 6px;
+}
+
+/* Chapter 2: Seamless Dark Pinned Craft Story (Zero white gap above/below) */
+.sig {
+  background: var(--ink);
+  color: var(--bg);
+  padding-block: clamp(92px, 11vw, 144px);
+}
+.sig-head { text-align: center; max-width: 760px; margin: 0 auto clamp(48px, 6vw, 76px); }
+.sig-head .lead { margin-inline: auto; color: rgba(245, 245, 248, 0.8); }
+.sig-layout {
+  display: grid; grid-template-columns: minmax(0, 0.76fr) minmax(0, 1.24fr);
+  gap: clamp(28px, 5vw, 64px); align-items: start;
+}
+.sig-steps {
+  display: flex; flex-direction: column;
+  gap: clamp(56px, 12vh, 120px);
+  padding-block: 8vh 12vh;
+}
+.sig-step {
+  padding: 28px 26px; border-radius: var(--radius-xl);
+  border: 1px solid var(--dark-line); background: rgba(255, 255, 255, 0.03);
+  opacity: 0.42; transition: opacity 0.35s var(--ease), border-color 0.35s var(--ease), background-color 0.35s var(--ease), transform 0.35s var(--ease);
+}
+.sig-step.active {
+  opacity: 1; border-color: var(--periwinkle);
+  background: var(--dark-surface); transform: translateY(-3px);
+}
+.sig-step-num { font-size: 0.8rem; font-weight: 700; color: var(--periwinkle); }
+.sig-step h3 { font-size: clamp(1.3rem, 2.2vw, 1.7rem); color: #fff; margin: 8px 0; }
+.sig-step p { margin: 0 0 12px; font-size: 0.96rem; color: rgba(245, 245, 248, 0.8); }
+.sig-step-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.sig-step-tags span {
+  font-size: 0.74rem; font-weight: 600; padding: 5px 10px; border-radius: 999px;
+  background: rgba(169, 168, 242, 0.14); color: var(--periwinkle);
+}
+
+.sig-sticky { position: sticky; top: calc(var(--header-h) + 38px); }
+.sig-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; font-size: 0.84rem; font-weight: 600; color: var(--periwinkle); }
+.sig-track { flex: 1; height: 4px; background: rgba(245, 245, 248, 0.14); border-radius: 999px; overflow: hidden; }
+.sig-fill { height: 100%; width: 25%; background: var(--periwinkle); transition: width 0.3s var(--ease); }
+
+.sig-stage {
+  position: relative; border-radius: 24px; padding: 16px 16px 26px;
+  border: 1px solid rgba(245, 245, 248, 0.16);
+  background: #0F101A; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.48);
+}
+.sig-stage .site-mockup { position: relative; border-color: rgba(245, 245, 248, 0.16); box-shadow: none; transition: filter 0.45s ease, transform 0.6s var(--ease); }
+.sig-grid-overlay {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.4s ease;
+  background-image: linear-gradient(to right, rgba(85, 85, 217, 0.24) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(85, 85, 217, 0.16) 1px, transparent 1px);
+  background-size: 16.66% 100%, 100% 25%;
+}
+.sig[data-stage="1"] .site-mockup { filter: grayscale(0.55) opacity(0.84); transform: scale(0.98); }
+.sig[data-stage="1"] .sig-grid-overlay { opacity: 0.8; }
+.sig[data-stage="2"] .site-mockup { filter: grayscale(0.1) opacity(0.96); transform: scale(0.99); }
+.sig[data-stage="3"] .site-mockup { filter: none; transform: scale(1); }
+.sig[data-stage="4"] .site-mockup { filter: none; transform: scale(1); }
+.sig[data-stage="4"] .iphone15-frame { opacity: 1; transform: translate(0, 0) scale(1); }
+
+.sig-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 28px; }
+.sig-chip {
+  padding: 6px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 600;
+  border: 1px solid rgba(245, 245, 248, 0.16); color: rgba(245, 245, 248, 0.56);
+  background: rgba(255, 255, 255, 0.04); transition: all 0.3s ease;
+}
+.sig-chip.unlocked { border-color: var(--periwinkle); color: #fff; background: rgba(85, 85, 217, 0.32); }

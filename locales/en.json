@@ -1,0 +1,146 @@
+{
+  "dir": "ltr",
+  "skip_link": "Skip to main content",
+  "nav_work": "Work",
+  "nav_cap": "Capabilities",
+  "nav_craft": "Craft",
+  "nav_process": "Process",
+  "nav_planner": "Planner",
+  "nav_faq": "FAQ",
+  "nav_cta": "Plan your website",
+  "hero_eyebrow": "Website Design & Development Studio",
+  "hero_title": "Websites built to <span class=\"serif-accent\">explain</span> your business and move visitors to act.",
+  "hero_lead": "TAB Creative Studio specializes exclusively in designing and developing distinctive, responsive websites shaped around your business, audience, and goals.",
+  "hero_cta_primary": "Start a website brief",
+  "hero_cta_secondary": "Explore our work",
+  "hero_pill": "One specialization",
+  "hero_note": "Website design & development only — clear structure, responsive craft, launch-ready builds.",
+  "work_eyebrow": "Selected Work",
+  "work_title": "Four concepts. Four <span class=\"serif-accent\">distinct</span> industries.",
+  "work_disclosure": "Self-initiated website concepts created to explore different industries, audiences, and visual directions — not commissioned client projects.",
+  "open_preview": "Open live preview",
+  "open_full": "Open full site",
+  "self_initiated": "Self-initiated concept",
+  "modal_desktop": "Desktop",
+  "modal_mobile": "Mobile",
+  "journey_eyebrow": "Why a Website Matters",
+  "journey_title": "How a good website turns a <span class=\"serif-accent\">first visit</span> into a clear next step.",
+  "journey_lead": "A website should organize information clearly, build credibility through structure, and make it easy for visitors to understand what to do next.",
+  "journey_demo_label": "Illustrative visitor journey interface",
+  "cap_eyebrow": "One Service Only",
+  "cap_title": "Website Design &amp; <span class=\"serif-accent\">Development</span>",
+  "cap_lead": "Every capability below sits inside one focused website service — from initial planning through launch preparation.",
+  "sig_eyebrow": "Interactive Design Story",
+  "sig_title": "From a blank canvas to a <span class=\"serif-accent\">complete</span> digital experience.",
+  "sig_lead": "Every detail has a purpose — from the first layout decision to the experience on every screen.",
+  "sig_note": "Illustrative demonstration of website design decisions — scroll through each step.",
+  "sig_cta": "Explore our work",
+  "mock_nav_cta": "Start",
+  "mock_headline": "Clarity that turns visitors into inquiries.",
+  "mock_headline_short": "Clarity on every screen.",
+  "mock_sub": "Structured content, distinctive typography, and responsive layouts built for real screens.",
+  "mock_cta": "Explore work",
+  "mock_media_slot": "Visual slot",
+  "mock_c1": "Clear hierarchy",
+  "mock_c1_m": "Readable at a glance",
+  "mock_c2": "Coherent identity",
+  "mock_c2_m": "Matched type & color",
+  "mock_c3": "Obvious next step",
+  "mock_c3_m": "Focused action path",
+  "proc_eyebrow": "Our Process",
+  "proc_title": "Five clear stages from <span class=\"serif-accent\">discovery</span> to launch.",
+  "proc_lead": "You always know what happens next, what TAB handles, and what we need from you at each point.",
+  "proc_lbl_what": "What happens",
+  "proc_lbl_tab": "What TAB does",
+  "proc_lbl_you": "What you contribute",
+  "proc_lbl_exp": "What to expect",
+  "why_eyebrow": "Why TAB",
+  "why_title": "Focused craft, <span class=\"serif-accent\">zero</span> noise.",
+  "plan_eyebrow": "Interactive Project Planner",
+  "plan_title": "Build your website <span class=\"serif-accent\">brief</span> in six quick steps.",
+  "plan_lead": "Clarify what your business needs before we talk. No invented pricing or timelines — just a clear starting brief you can edit or copy.",
+  "plan_back": "Back",
+  "plan_next": "Next step",
+  "plan_finish": "View my brief",
+  "plan_copy": "Copy brief",
+  "plan_copied": "Brief copied to clipboard.",
+  "plan_reset": "Start over",
+  "plan_step_of": "Step",
+  "plan_summary_title": "Your website brief",
+  "plan_summary_note": "No fixed price or delivery date is estimated automatically. Share this brief when contacting TAB to discuss scope and a realistic estimate.",
+  "about_eyebrow": "About TAB Creative Studio",
+  "about_card_label": "Studio focus",
+  "about_card_title": "Website design & development — nothing diluted, nothing tacked on.",
+  "about_title": "Built around <span class=\"serif-accent\">one</span> discipline done thoroughly.",
+  "about_p1": "TAB Creative Studio designs and develops modern, user-focused websites for businesses that want their online presence to be clear, distinctive, and easy to navigate.",
+  "about_p2": "Instead of spreading attention across unrelated marketing or production services, every project stays focused on structure, visual direction, responsive engineering, usability, and technical SEO foundations.",
+  "faq_eyebrow": "FAQ",
+  "faq_title": "Common questions",
+  "contact_eyebrow": "Next Step",
+  "contact_title": "Ready to shape your <span class=\"serif-accent\">website</span>?",
+  "contact_lead": "Use the interactive planner to organize your goals first, or reach out via direct channels once configured for the studio.",
+  "contact_cta_planner": "Open project planner",
+  "contact_unconfigured": "Direct contact channels (WhatsApp, Phone, Instagram) are configured centrally and not yet added in this preview.",
+  "contact_ch_wa": "WhatsApp",
+  "contact_ch_ph": "Phone",
+  "contact_ch_ig": "Instagram",
+  "contact_pending": "Not yet configured",
+  "footer_copy": "© 2026 TAB Creative Studio. Website Design & Development.",
+  "footer_note": "Portfolio entries are self-initiated concepts, not commissioned client projects.",
+  "stages": [
+    {
+      "title": "The blank canvas",
+      "quote": "Every great website starts with a clear structure."
+    },
+    {
+      "title": "Structure takes shape",
+      "quote": "We define the structure before filling it with details."
+    },
+    {
+      "title": "Visual identity comes alive",
+      "quote": "Visual decisions turn a layout into an identity."
+    },
+    {
+      "title": "Content and imagery",
+      "quote": "Clear content and purposeful imagery make the experience understandable."
+    },
+    {
+      "title": "Refinement and details",
+      "quote": "The details bring everything together."
+    },
+    {
+      "title": "Responsive transformation",
+      "quote": "A great experience should feel natural on every screen."
+    },
+    {
+      "title": "The finished experience",
+      "quote": "One identity. A complete experience across every screen."
+    }
+  ],
+  "faqs": [
+    [
+      "What does TAB Creative Studio do?",
+      "TAB Creative Studio specializes in website design and development. We create websites shaped around each business, its target audience, and the goals it wants to achieve."
+    ],
+    [
+      "How does a website project with TAB work?",
+      "We begin by understanding your business, audience, and project goals. Then we define the website's message, structure, and visual direction before moving into design and development. Finally, we review the details and prepare the website for launch."
+    ],
+    [
+      "How much does a website cost, and how long does it take?",
+      "Every project has a different scope, so there isn't one fixed price or timeline for all websites. Cost and timing depend on the site's size, structure, required features, content, and integrations. Once your requirements are clear, we can discuss a suitable scope and realistic estimate."
+    ],
+    [
+      "Are the websites in your portfolio client projects?",
+      "The four featured projects — BURGEES, Köz, MILDORA, and Dentast — are self-initiated website concepts created to explore different industries, audiences, and visual directions. They are not commissioned client projects."
+    ],
+    [
+      "Can you design a website around my brand?",
+      "Yes. We shape the website's visual direction, content structure, and user experience around your business identity, target audience, and goals. If you already have brand assets, we use them as a starting point."
+    ],
+    [
+      "What should I prepare before starting a website project?",
+      "A short overview of your business, target audience, website goals, main services or products, and any existing content or images is a good starting point. You can also share website references you like and any features you may need."
+    ]
+  ]
+}

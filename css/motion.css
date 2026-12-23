@@ -1,0 +1,43 @@
+/* Progressive-enhancement motion & responsive rules */
+html.js-enabled .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s var(--ease), transform 0.65s var(--ease); }
+html.js-enabled .reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* Directional scroll emergence for the 8 industry illustrations */
+html.js-enabled .ind-card { opacity: 0; }
+html.js-enabled .ind-card[data-emerge="left"] { transform: translate3d(-64px, 28px, 0) scale(0.95); }
+html.js-enabled .ind-card[data-emerge="right"] { transform: translate3d(64px, 28px, 0) scale(0.95); }
+html.js-enabled .ind-card[data-emerge="diag-left"] { transform: translate3d(-48px, 54px, 0) rotate(-1.5deg) scale(0.94); }
+html.js-enabled .ind-card[data-emerge="diag-right"] { transform: translate3d(48px, 54px, 0) rotate(1.5deg) scale(0.94); }
+html.js-enabled .ind-card[data-emerge="up"] { transform: translate3d(0, 58px, 0) scale(0.94); }
+html.js-enabled .ind-card.in-view { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+
+@media (max-width: 1024px) {
+  .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .nav-links, .header-cta { display: none; }
+  .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
+  .tab-hero-grid, .sig-layout, .split-2, .mock-body { grid-template-columns: 1fr; }
+  .mock-nav-links { display: none; }
+  .hero-deck { min-height: 320px; }
+  .ind-card:nth-child(n) { grid-column: span 6; margin-top: 0; }
+  .sig-sticky { position: static; margin-bottom: 24px; }
+  .sig-steps { gap: 20px; padding-block: 16px; }
+  .stack-card { position: static; grid-template-columns: 1fr; }
+  .iphone15-frame { width: 146px; inset-inline-end: 8px; bottom: -14px; }
+}
+@media (max-width: 640px) {
+  .ind-card:nth-child(n) { grid-column: span 12; }
+  .process-grid, .planner-opts { grid-template-columns: 1fr; }
+  .deck-card.back-a, .deck-card.back-b { display: none; }
+  .hero-deck { min-height: auto; }
+  .iphone15-frame { width: 128px; inset-inline-end: 4px; bottom: -10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  html.js-enabled .reveal,
+  html.js-enabled .ind-card { opacity: 1 !important; transform: none !important; }
+  .sig-sticky, .stack-card { position: static !important; }
+  .iphone15-frame { opacity: 1 !important; transform: none !important; }
+}

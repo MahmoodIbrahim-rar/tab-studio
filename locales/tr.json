@@ -1,0 +1,146 @@
+{
+  "dir": "ltr",
+  "skip_link": "Ana içeriğe geç",
+  "nav_work": "Projeler",
+  "nav_cap": "Yetenekler",
+  "nav_craft": "Süreç Hikayesi",
+  "nav_process": "İş Akışı",
+  "nav_planner": "Planlayıcı",
+  "nav_faq": "SSS",
+  "nav_cta": "Sitenizi planlayın",
+  "hero_eyebrow": "Web Sitesi Tasarım ve Geliştirme Stüdyosu",
+  "hero_title": "İşletmenizi <span class=\"serif-accent\">anlatan</span> ve ziyaretçiyi harekete geçiren web siteleri.",
+  "hero_lead": "TAB Creative Studio yalnızca işletmelere özel, özgün ve duyarlı web siteleri tasarlayıp geliştirme alanında uzmanlaşır.",
+  "hero_cta_primary": "Proje özeti oluştur",
+  "hero_cta_secondary": "Projeleri incele",
+  "hero_pill": "Tek uzmanlık",
+  "hero_note": "Sadece web sitesi tasarımı ve geliştirme — net yapı, duyarlı tasarım ve yayına hazır kurulum.",
+  "work_eyebrow": "Seçili Çalışmalar",
+  "work_title": "Dört konsept. Dört <span class=\"serif-accent\">farklı</span> sektör.",
+  "work_disclosure": "Farklı sektörleri, hedef kitlelerini ve görsel yaklaşımları keşfetmek amacıyla kendi inisiyatifimizle hazırlanmış web sitesi konseptleridir — müşteri projesi değildir.",
+  "open_preview": "Canlı önizleme",
+  "open_full": "Tam siteyi aç",
+  "self_initiated": "Bağımsız konsept",
+  "modal_desktop": "Masaüstü",
+  "modal_mobile": "Mobil",
+  "journey_eyebrow": "Web Sitesi Neden Önemli",
+  "journey_title": "İyi bir web sitesi <span class=\"serif-accent\">ilk ziyareti</span> net bir adıma nasıl dönüştürür.",
+  "journey_lead": "İyi kurgulanmış bir site bilgiyi düzenler, güven oluşturur ve ziyaretçinin sıradaki adımı kolayca görmesini sağlar.",
+  "journey_demo_label": "Örnek ziyaretçi yolculuğu arayüzü",
+  "cap_eyebrow": "Tek Hizmet",
+  "cap_title": "Web Sitesi Tasarımı &amp; <span class=\"serif-accent\">Geliştirme</span>",
+  "cap_lead": "Aşağıdaki tüm yetenekler tek bir web sitesi hizmeti kapsamındadır — planlamadan yayına hazırlığa kadar.",
+  "sig_eyebrow": "İnteraktif Tasarım Hikayesi",
+  "sig_title": "Boş bir tuvalden <span class=\"serif-accent\">eksiksiz</span> dijital deneyime.",
+  "sig_lead": "Her detayın bir amacı vardır — ilk yerleşim kararından her ekrandaki deneyime kadar.",
+  "sig_note": "Web tasarım kararlarının temsili gösterimi — adımları kaydırarak izleyin.",
+  "sig_cta": "Projeleri incele",
+  "mock_nav_cta": "Başla",
+  "mock_headline": "Ziyaretçileri iletişime dönüştüren netlik.",
+  "mock_headline_short": "Her ekranda netlik.",
+  "mock_sub": "Yapılandırılmış içerik, özgün tipografi ve gerçek ekranlar için duyarlı yerleşimler.",
+  "mock_cta": "Çalışmaları gör",
+  "mock_media_slot": "Görsel alanı",
+  "mock_c1": "Net hiyerarşi",
+  "mock_c1_m": "İlk bakışta okunabilir",
+  "mock_c2": "Tutarlı kimlik",
+  "mock_c2_m": "Uyumlu tipografi ve renk",
+  "mock_c3": "Net sonraki adım",
+  "mock_c3_m": "Odaklı aksiyon yolu",
+  "proc_eyebrow": "Sürecimiz",
+  "proc_title": "<span class=\"serif-accent\">Keşiften</span> yayına beş net aşama.",
+  "proc_lead": "Her aşamada sırada ne olduğunu, TAB'ın ne yaptığını ve sizden ne beklendiğini bilirsiniz.",
+  "proc_lbl_what": "Ne olur",
+  "proc_lbl_tab": "TAB ne yapar",
+  "proc_lbl_you": "Sizin katkınız",
+  "proc_lbl_exp": "Beklenti",
+  "why_eyebrow": "Neden TAB",
+  "why_title": "Odaklı işçilik, <span class=\"serif-accent\">sıfır</span> karmaşa.",
+  "plan_eyebrow": "İnteraktif Proje Planlayıcı",
+  "plan_title": "Altı adımda web sitesi <span class=\"serif-accent\">özetinizi</span> oluşturun.",
+  "plan_lead": "Konuşmadan önce ihtiyaçlarınızı netleştirin. Sabit fiyat veya süre tahmini içermez — sadece düzenleyip kopyalayabileceğiniz bir başlangıç özeti sunar.",
+  "plan_back": "Geri",
+  "plan_next": "Sonraki adım",
+  "plan_finish": "Özeti görüntüle",
+  "plan_copy": "Özeti kopyala",
+  "plan_copied": "Özet panoya kopyalandı.",
+  "plan_reset": "Yeniden başla",
+  "plan_step_of": "Adım",
+  "plan_summary_title": "Web sitesi özetiniz",
+  "plan_summary_note": "Otomatik fiyat veya teslim süresi hesaplanmaz. Kapsam ve gerçekçi tahmin için bu özeti TAB ile paylaşabilirsiniz.",
+  "about_eyebrow": "TAB Creative Studio Hakkında",
+  "about_card_label": "Stüdyo odağı",
+  "about_card_title": "Web sitesi tasarımı ve geliştirme — bölünmeden, sade ve eksiksiz.",
+  "about_title": "Tek bir disiplinde <span class=\"serif-accent\">derinleşen</span> yaklaşım.",
+  "about_p1": "TAB Creative Studio, çevrimiçi varlığının net, özgün ve kolay gezilebilir olmasını isteyen işletmeler için modern web siteleri tasarlar ve geliştirir.",
+  "about_p2": "İlgisiz pazarlama veya prodüksiyon hizmetlerine dağılmak yerine her proje yapı, görsel yön, duyarlı geliştirme, kullanılabilirlik ve teknik SEO temellerine odaklanır.",
+  "faq_eyebrow": "SSS",
+  "faq_title": "Sıkça sorulan sorular",
+  "contact_eyebrow": "Sonraki Adım",
+  "contact_title": "<span class=\"serif-accent\">Web sitenizi</span> şekillendirmeye hazır mısınız?",
+  "contact_lead": "Önce hedeflerinizi düzenlemek için planlayıcıyı kullanın veya yapılandırıldığında doğrudan iletişim kanallarından ulaşın.",
+  "contact_cta_planner": "Planlayıcıyı aç",
+  "contact_unconfigured": "Doğrudan iletişim kanalları (WhatsApp, Telefon, Instagram) merkezi olarak yapılandırılır ve bu önizlemede henüz tanımlı değildir.",
+  "contact_ch_wa": "WhatsApp",
+  "contact_ch_ph": "Telefon",
+  "contact_ch_ig": "Instagram",
+  "contact_pending": "Henüz yapılandırılmadı",
+  "footer_copy": "© 2026 TAB Creative Studio. Web Sitesi Tasarımı & Geliştirme.",
+  "footer_note": "Portfolyo projeleri bağımsız konseptlerdir, müşteri projesi değildir.",
+  "stages": [
+    {
+      "title": "Boş tuval",
+      "quote": "Her iyi web sitesi net bir yapıyla başlar."
+    },
+    {
+      "title": "Yapı şekilleniyor",
+      "quote": "Detaylara geçmeden önce iskeleti netleştiririz."
+    },
+    {
+      "title": "Görsel kimlik canlanıyor",
+      "quote": "Görsel kararlar bir yerleşimi kimliğe dönüştürür."
+    },
+    {
+      "title": "İçerik ve görseller",
+      "quote": "Net içerik ve amaçlı görseller deneyimi anlaşılır kılar."
+    },
+    {
+      "title": "İncelik ve detaylar",
+      "quote": "Detaylar her şeyi bir araya getirir."
+    },
+    {
+      "title": "Duyarlı dönüşüm",
+      "quote": "İyi bir deneyim her ekranda doğal hissettirmelidir."
+    },
+    {
+      "title": "Tamamlanmış deneyim",
+      "quote": "Tek kimlik. Her ekranda eksiksiz deneyim."
+    }
+  ],
+  "faqs": [
+    [
+      "TAB Creative Studio hangi hizmetleri sunuyor?",
+      "TAB Creative Studio, web sitesi tasarımı ve geliştirme alanında uzmanlaşır. Her işletmenin yapısına, hedef kitlesine ve ulaşmak istediği hedeflere uygun web siteleri tasarlarız."
+    ],
+    [
+      "TAB ile bir web sitesi projesi nasıl ilerler?",
+      "İşletmenizi, hedef kitlenizi ve proje hedeflerinizi anlayarak başlarız. Ardından tasarım ve geliştirme aşamasına geçmeden önce web sitesinin mesajını, yapısını ve görsel yönünü belirleriz. Son olarak ayrıntıları gözden geçirir ve siteyi yayına hazırlarız."
+    ],
+    [
+      "Web sitesi tasarımının maliyeti nedir ve ne kadar sürer?",
+      "Her projenin kapsamı farklıdır; bu nedenle tüm web siteleri için geçerli tek bir fiyat veya süre yoktur. Maliyet ve takvim; sitenin büyüklüğüne, yapısına, gerekli özelliklere, içeriğe ve entegrasyonlara bağlıdır. İhtiyaçlar netleştikten sonra uygun kapsam ve gerçekçi bir tahmin belirlenebilir."
+    ],
+    [
+      "Portfolyonuzdaki web siteleri müşteri projeleri mi?",
+      "Portfolyomuzdaki dört proje — BURGEES, Köz, MILDORA ve Dentast — farklı sektörleri, hedef kitlelerini ve görsel yaklaşımları keşfetmek amacıyla kendi inisiyatifimizle hazırladığımız web sitesi konseptleridir. Müşteri tarafından sipariş edilmiş projeler olarak sunulmazlar."
+    ],
+    [
+      "Markama uygun bir web sitesi tasarlayabilir misiniz?",
+      "Evet. Web sitesinin görsel yönünü, içerik yapısını ve kullanıcı deneyimini işletmenizin kimliğine, hedef kitlesine ve amaçlarına göre şekillendiririz. Mevcut marka materyalleriniz varsa bunları tasarım sürecinin başlangıç noktası olarak kullanırız."
+    ],
+    [
+      "Bir web sitesi projesine başlamadan önce neler hazırlamalıyım?",
+      "İşletmeniz, hedef kitleniz, web sitesinden beklentiniz, sunduğunuz hizmetler veya ürünler ve elinizdeki içerik ya da görseller hakkında kısa bilgilerle başlayabilirsiniz. Beğendiğiniz web sitesi örneklerini ve ihtiyaç duyduğunuz özellikleri de paylaşabilirsiniz."
+    ]
+  ]
+}

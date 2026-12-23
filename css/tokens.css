@@ -1,0 +1,30 @@
+/* TAB Creative Studio v2 — Approved Palette & Type Tokens */
+:root {
+  --bg: #F5F5F8;
+  --surface: #FFFFFF;
+  --surface-soft: #ECECF4;
+  --ink: #151624;
+  --ink-secondary: #3C3E57;
+  --ink-muted: #646782;
+  --indigo: #5555D9;
+  --indigo-hover: #4444C4;
+  --indigo-soft: rgba(85, 85, 217, 0.10);
+  --periwinkle: #A9A8F2;
+  --line: rgba(21, 22, 36, 0.10);
+  --line-strong: rgba(21, 22, 36, 0.18);
+  --dark-surface: #1E2033;
+  --dark-line: rgba(245, 245, 248, 0.14);
+  --shadow-sm: 0 8px 24px rgba(21, 22, 36, 0.06);
+  --shadow-md: 0 18px 44px rgba(21, 22, 36, 0.10);
+  --shadow-lg: 0 28px 70px rgba(21, 22, 36, 0.18);
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --header-h: 74px;
+  --max-w: 1240px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-sans: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  --font-ar: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+}
+html[lang="ar"] { --font-sans: var(--font-ar); }
